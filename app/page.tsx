@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 
 export default function Home() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [contactError, setContactError] = useState<string | null>(null);
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -60,6 +62,18 @@ export default function Home() {
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      setTheme(savedTheme);
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    window.localStorage.setItem("theme", theme);
+  }, [theme]);
 
   const submitContact = () => {
     const name = contactForm.name.trim();
@@ -133,6 +147,7 @@ export default function Home() {
     <main className="min-h-screen">
       {/* ── NAVBAR ── */}
       <nav
+        className="site-nav"
         style={{
           position: "fixed",
           top: 0,
@@ -175,8 +190,30 @@ export default function Home() {
             AADITYA ENGINEERING
           </span>
         </div>
+        <button
+          type="button"
+          className="theme-toggle-btn"
+          onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        >
+          {theme === "dark" ? "☀️" : "🌙"}
+        </button>
+        <button
+          type="button"
+          className={`mobile-menu-btn ${isMobileMenuOpen ? "open" : ""}`}
+          aria-label="Toggle menu"
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="main-nav-links"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
         <div
-          className="font-heading"
+          id="main-nav-links"
+          className={`nav-links font-heading ${isMobileMenuOpen ? "open" : ""}`}
           style={{
             display: "flex",
             alignItems: "center",
@@ -187,36 +224,41 @@ export default function Home() {
             justifyContent: "center",
           }}
         >
-          <a href="#about" className="contact-link" style={{ textDecoration: "none" }}>
+          <a
+            href="#about"
+            className="contact-link"
+            style={{ textDecoration: "none" }}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             ABOUT
           </a>
-          <a href="#contact" className="contact-link" style={{ textDecoration: "none" }}>
+          <a
+            href="#contact"
+            className="contact-link"
+            style={{ textDecoration: "none" }}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             CONTACT US
           </a>
-          <a href="#blogs" className="contact-link" style={{ textDecoration: "none" }}>
+          <a
+            href="#blogs"
+            className="contact-link"
+            style={{ textDecoration: "none" }}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             BLOGS
           </a>
+          <button
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              setIsContactModalOpen(true);
+            }}
+            className="btn-animated nav-cta-btn"
+          >
+            GET IN TOUCH
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setIsContactModalOpen(true)}
-          className="btn-animated"
-          style={{
-            background: "linear-gradient(135deg, var(--gold), var(--gold-light))",
-            color: "var(--navy)",
-            padding: "0.45rem 1.2rem",
-            borderRadius: "4px",
-            fontSize: "0.85rem",
-            fontWeight: 700,
-            fontFamily: "'Rajdhani', sans-serif",
-            letterSpacing: "0.05em",
-            textDecoration: "none",
-            cursor: "pointer",
-            border: "none",
-          }}
-        >
-          GET IN TOUCH
-        </button>
       </nav>
 
       {/* ── HERO ── */}
