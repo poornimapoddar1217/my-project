@@ -215,6 +215,9 @@ body {
   border: none;
 }
 
+.header-cta-btn { white-space: nowrap; }
+.header-cta-row { display: none; }
+
 @media (max-width: 900px) {
   .site-nav { padding: 0.9rem 1rem !important; }
 
@@ -236,6 +239,27 @@ body {
 
   .site-nav .nav-links.open { display: flex !important; }
   .mobile-menu-btn { display: inline-flex; }
+  .header-cta-btn { display: none; }
+  .header-cta-row {
+    position: fixed;
+    top: 62px;
+    left: 0;
+    right: 0;
+    z-index: 49;
+    display: flex;
+    justify-content: center;
+    padding: 0.5rem 1rem 0.6rem;
+    background: rgba(10,22,40,0.95);
+    border-bottom: 1px solid rgba(201,168,76,0.14);
+  }
+  .header-cta-row .nav-cta-btn {
+    width: min(100%, 360px);
+  }
+  .hero-section { padding-top: 132px !important; }
+  .header-cta-btn {
+    padding: 0.42rem 0.8rem;
+    font-size: 0.78rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

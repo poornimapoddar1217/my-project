@@ -211,6 +211,13 @@ export default function Home() {
           <span />
           <span />
         </button>
+        <button
+          type="button"
+          onClick={() => setIsContactModalOpen(true)}
+          className="btn-animated nav-cta-btn header-cta-btn"
+        >
+          GET IN TOUCH
+        </button>
         <div
           id="main-nav-links"
           className={`nav-links font-heading ${isMobileMenuOpen ? "open" : ""}`}
@@ -248,22 +255,21 @@ export default function Home() {
           >
             BLOGS
           </a>
-          <button
-            type="button"
-            onClick={() => {
-              setIsMobileMenuOpen(false);
-              setIsContactModalOpen(true);
-            }}
-            className="btn-animated nav-cta-btn"
-          >
-            GET IN TOUCH
-          </button>
         </div>
       </nav>
+      <div className="header-cta-row">
+        <button
+          type="button"
+          onClick={() => setIsContactModalOpen(true)}
+          className="btn-animated nav-cta-btn"
+        >
+          GET IN TOUCH
+        </button>
+      </div>
 
       {/* ── HERO ── */}
       <section
-        className="hero-bg grid-overlay"
+        className="hero-bg grid-overlay hero-section"
         style={{ minHeight: "100vh", display: "flex", alignItems: "center", paddingTop: "80px" }}
       >
         {/* Decorative circle */}
