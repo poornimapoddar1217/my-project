@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+:root {
+  --navy: #0a1628;
+  --steel: #1a2f4e;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --white: #f8f9fa;
+  --gray: #8a9ab5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Source Sans 3', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display { font-family: 'Playfair Display', serif; }
+.font-heading { font-family: 'Rajdhani', sans-serif; }
+
+/* Animated gradient bg */
+.hero-bg {
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(26,47,78,0.6) 0%, transparent 50%),
+    linear-gradient(135deg, #0a1628 0%, #0f1f3d 50%, #0a1628 100%);
+}
+
+/* Grid overlay */
+.grid-overlay {
+  background-image: 
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Gold line */
+.gold-line {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Card hover */
+.service-card {
+  background: rgba(26,47,78,0.4);
+  border: 1px solid rgba(201,168,76,0.15);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+.service-card:hover {
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(26,47,78,0.7);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 20px rgba(201,168,76,0.1);
+}
+
+/* Animate in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideRight {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-up { animation: fadeUp 0.8s ease forwards; }
+.animate-fade-in { animation: fadeIn 1s ease forwards; }
+.delay-1 { animation-delay: 0.2s; opacity: 0; }
+.delay-2 { animation-delay: 0.4s; opacity: 0; }
+.delay-3 { animation-delay: 0.6s; opacity: 0; }
+.delay-4 { animation-delay: 0.8s; opacity: 0; }
+.delay-5 { animation-delay: 1s; opacity: 0; }
+
+/* Contact link */
+.contact-link {
+  color: var(--gray);
+  transition: color 0.3s;
+}
+.contact-link:hover { color: var(--gold-light); }
+
+/* Gold text */
+.text-gold { color: var(--gold); }
+.text-gold-light { color: var(--gold-light); }
+
+/* Logo circle */
+.logo-ring {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 20px rgba(201,168,76,0.3), inset 0 0 20px rgba(201,168,76,0.05);
+}
+
+.divider-gold {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold-light) 50%, var(--gold) 70%, transparent 100%);
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.float-slow { animation: floatY 7s ease-in-out infinite; }
+.float-slower { animation: floatY 10s ease-in-out infinite; }
+
+.btn-animated {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.btn-animated:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(201,168,76,0.25);
+  filter: brightness(1.02);
+}
+
+.btn-outline-animated {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-outline-animated:hover {
+  transform: translateY(-2px);
+  border-color: rgba(201,168,76,0.75);
+  box-shadow: 0 10px 24px rgba(201,168,76,0.16);
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .float-slow,
+  .float-slower,
+  .reveal-item {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
