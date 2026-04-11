@@ -917,7 +917,7 @@ export default function Home() {
               className="font-display"
               style={{ fontSize: "1.6rem", fontWeight: 700, marginBottom: "0.75rem" }}
             >
-              Ready to Start Your Project?
+              Ready to Start Your Career and Upskilling
             </h3>
             <p style={{ color: "var(--gray)", marginBottom: "1.75rem", lineHeight: 1.7 }}>
               Send us your requirements and our engineering team will get back to you promptly.
